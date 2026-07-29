@@ -66,7 +66,7 @@
       <div class="toolbar__right">
         <div class="search">
           <span class="search__icon">🔍</span>
-          <input type="search" id="searchInput" placeholder="메뉴 검색 (예: 라멘, 파스타)" aria-label="메뉴 검색">
+          <input type="search" id="searchInput" placeholder="메뉴 · 코너 검색 (예: 라멘, 가츠엔)" aria-label="메뉴 및 코너 검색">
         </div>
         <select id="sortSelect" class="select" aria-label="정렬 기준">
           <option value="default">기본 순</option>
@@ -95,9 +95,10 @@
         <p>평일 조·중·석식 운영 / 주말 및 공휴일 휴무<br>
            라스트 오더는 마감 20분 전입니다.</p>
       </div>
-      <div class="info__card">
-        <h3>📍 위치</h3>
-        <p>본관 지하 1층 임직원 식당<br>B동 연결통로 이용 시 도보 2분</p>
+      <div class="info__card info__card--wide">
+        <h3>📍 코너 안내</h3>
+        <p>본관 <strong>지하 1층</strong>과 <strong>1층</strong>에 총 6개 코너가 운영됩니다.</p>
+        <ul class="corner-list" id="cornerList"></ul>
       </div>
       <div class="info__card">
         <h3>⚠️ 알레르기 안내</h3>

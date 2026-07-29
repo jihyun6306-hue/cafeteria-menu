@@ -8,11 +8,21 @@ const CATEGORY_COLOR = {
   일식: 'var(--c-japanese)',
 };
 
+/* ---------- 코너(픽업 장소) 정보 ---------- */
+const CORNERS = {
+  wok:    { name: '아시안 웍',       floor: 'B1', station: '3번 스테이션', hours: '11:30–14:00 / 17:30–19:30', desc: '중식 웍 요리와 튀김을 주문 즉시 조리합니다.' },
+  noodle: { name: '누들 바',         floor: 'B1', station: '1번 스테이션', hours: '11:30–14:00 / 17:30–19:30', desc: '면을 주문 후 삶아 내는 국물 요리 전용 코너.' },
+  sushi:  { name: '스시 & 돈부리',   floor: 'B1', station: '5번 스테이션', hours: '11:30–14:00 (석식 미운영)', desc: '당일 입고된 생선으로 초밥과 덮밥을 만듭니다.' },
+  katsu:  { name: '가츠엔',          floor: 'B1', station: '4번 스테이션', hours: '11:30–14:00 / 17:30–19:30', desc: '돈카츠·일본식 카레·오뎅 전문 코너.' },
+  grill:  { name: '그릴 & 파스타',   floor: '1F', station: '2번 스테이션', hours: '11:30–14:00 / 17:30–19:30', desc: '화덕과 그릴을 사용하는 양식 코너.' },
+  deli:   { name: '델리 & 샐러드바', floor: '1F', station: '6번 스테이션', hours: '07:30–19:30 (종일)', desc: '샐러드와 수프를 직접 담아 가는 셀프 코너.' },
+};
+
 /* ---------- 메뉴 데이터 ---------- */
 const MENUS = [
   /* ===== 중식 ===== */
   {
-    id: 'c1', cat: '중식', emoji: '🍜', img: 'images/c1.jpg',
+    id: 'c1', cat: '중식', emoji: '🍜', img: 'images/c1.jpg', corner: 'noodle',
     name: '사천 마라탕면', en: 'Sichuan Mala Noodle',
     price: 9500, kcal: 720, rating: 4.8, spicy: 3,
     desc: '사천식 마라 육수에 수타면과 청경채, 목이버섯, 소고기를 듬뿍 넣어 끓여낸 얼얼하고 시원한 국물 요리.',
@@ -22,7 +32,7 @@ const MENUS = [
     recommend: true,
   },
   {
-    id: 'c2', cat: '중식', emoji: '🥟', img: 'images/c2.jpg',
+    id: 'c2', cat: '중식', emoji: '🥟', img: 'images/c2.jpg', corner: 'wok',
     name: '삼선 군만두', en: 'Pan-fried Seafood Dumpling',
     price: 6000, kcal: 480, rating: 4.5, spicy: 0,
     desc: '새우·부추·돼지고기를 채운 만두를 무쇠팬에 바삭하게 구워냈습니다. 흑초 간장과 함께 제공.',
@@ -31,7 +41,7 @@ const MENUS = [
     origin: '돼지고기(국내산), 새우(베트남산)',
   },
   {
-    id: 'c3', cat: '중식', emoji: '🍚', img: 'images/c3.jpg',
+    id: 'c3', cat: '중식', emoji: '🍚', img: 'images/c3.jpg', corner: 'wok',
     name: '광동식 새우 볶음밥', en: 'Cantonese Shrimp Fried Rice',
     price: 8500, kcal: 640, rating: 4.6, spicy: 0,
     desc: '센 불에 단숨에 볶아 불맛을 입힌 밥에 통새우와 계란, 대파를 넣어 담백하게 마무리했습니다.',
@@ -40,7 +50,7 @@ const MENUS = [
     origin: '쌀(국내산), 새우(에콰도르산)',
   },
   {
-    id: 'c4', cat: '중식', emoji: '🍗', img: 'images/c4.jpg',
+    id: 'c4', cat: '중식', emoji: '🍗', img: 'images/c4.jpg', corner: 'wok',
     name: '깐풍기', en: 'Kkanpunggi',
     price: 11000, kcal: 810, rating: 4.7, spicy: 2,
     desc: '두 번 튀긴 닭다리살에 마늘·건고추·간장 소스를 조려 낸 새콤달콤 매콤한 대표 중화요리.',
@@ -50,7 +60,7 @@ const MENUS = [
     recommend: true,
   },
   {
-    id: 'c5', cat: '중식', emoji: '🍲', img: 'images/c5.jpg',
+    id: 'c5', cat: '중식', emoji: '🍲', img: 'images/c5.jpg', corner: 'wok',
     name: '마파두부덮밥', en: 'Mapo Tofu Rice',
     price: 8000, kcal: 690, rating: 4.4, spicy: 2,
     desc: '두반장과 화자오로 볶은 다진 고기 소스를 연두부 위에 얹어 밥과 함께 즐기는 한 그릇 메뉴.',
@@ -59,7 +69,7 @@ const MENUS = [
     origin: '두부(국내산), 돼지고기(국내산)',
   },
   {
-    id: 'c6', cat: '중식', emoji: '🥡', img: 'images/c6.jpg',
+    id: 'c6', cat: '중식', emoji: '🥡', img: 'images/c6.jpg', corner: 'wok',
     name: '유린기 샐러드', en: 'Yurinchi Salad',
     price: 9000, kcal: 520, rating: 4.3, spicy: 1,
     desc: '바삭한 닭가슴살 튀김을 채소 위에 올리고 간장 식초 소스를 뿌린 산뜻한 중화풍 샐러드.',
@@ -71,7 +81,7 @@ const MENUS = [
 
   /* ===== 양식 ===== */
   {
-    id: 'w1', cat: '양식', emoji: '🍝', img: 'images/w1.jpg',
+    id: 'w1', cat: '양식', emoji: '🍝', img: 'images/w1.jpg', corner: 'grill',
     name: '트러플 크림 파스타', en: 'Truffle Cream Pasta',
     price: 12000, kcal: 780, rating: 4.9, spicy: 0,
     desc: '생크림 소스에 블랙 트러플 오일과 파르미지아노를 더한 진한 풍미의 페투치네.',
@@ -81,7 +91,7 @@ const MENUS = [
     recommend: true,
   },
   {
-    id: 'w2', cat: '양식', emoji: '🥩', img: 'images/w2.jpg',
+    id: 'w2', cat: '양식', emoji: '🥩', img: 'images/w2.jpg', corner: 'grill',
     name: '허브 그릴 스테이크', en: 'Herb Grilled Steak',
     price: 16500, kcal: 640, rating: 4.8, spicy: 0,
     desc: '로즈마리와 통후추로 마리네이드한 부채살을 미디엄으로 구워 감자 퓨레와 함께 냅니다.',
@@ -90,7 +100,7 @@ const MENUS = [
     origin: '소고기(미국산)',
   },
   {
-    id: 'w3', cat: '양식', emoji: '🍕', img: 'images/w3.jpg',
+    id: 'w3', cat: '양식', emoji: '🍕', img: 'images/w3.jpg', corner: 'grill',
     name: '마르게리타 피자', en: 'Margherita Pizza',
     price: 11000, kcal: 720, rating: 4.5, spicy: 0,
     desc: '화덕에서 구운 도우 위에 산 마르자노 토마토 소스, 생 모차렐라, 바질을 올린 정통 나폴리 스타일.',
@@ -99,7 +109,7 @@ const MENUS = [
     origin: '치즈(이탈리아산), 밀(미국산)',
   },
   {
-    id: 'w4', cat: '양식', emoji: '🥗', img: 'images/w4.jpg',
+    id: 'w4', cat: '양식', emoji: '🥗', img: 'images/w4.jpg', corner: 'deli',
     name: '리코타 비트 샐러드', en: 'Ricotta & Beet Salad',
     price: 8500, kcal: 320, rating: 4.4, spicy: 0,
     desc: '구운 비트와 홈메이드 리코타, 호두를 발사믹 드레싱에 버무린 저칼로리 샐러드.',
@@ -108,7 +118,7 @@ const MENUS = [
     origin: '비트(국내산)',
   },
   {
-    id: 'w5', cat: '양식', emoji: '🍔', img: 'images/w5.jpg',
+    id: 'w5', cat: '양식', emoji: '🍔', img: 'images/w5.jpg', corner: 'grill',
     name: '수제 체다 버거', en: 'Handmade Cheddar Burger',
     price: 10500, kcal: 890, rating: 4.6, spicy: 1,
     desc: '100% 소고기 패티에 숙성 체다와 캐러멜라이즈드 어니언을 겹쳐 브리오슈 번에 담았습니다.',
@@ -117,7 +127,7 @@ const MENUS = [
     origin: '소고기(호주산)',
   },
   {
-    id: 'w6', cat: '양식', emoji: '🍲', img: 'images/w6.jpg',
+    id: 'w6', cat: '양식', emoji: '🍲', img: 'images/w6.jpg', corner: 'deli',
     name: '토마토 미네스트로네', en: 'Minestrone Soup',
     price: 6500, kcal: 260, rating: 4.2, spicy: 0,
     desc: '제철 채소와 병아리콩을 토마토 베이스에 푹 끓여 낸 담백한 이탈리안 수프.',
@@ -128,7 +138,7 @@ const MENUS = [
 
   /* ===== 일식 ===== */
   {
-    id: 'j1', cat: '일식', emoji: '🍣', img: 'images/j1.jpg',
+    id: 'j1', cat: '일식', emoji: '🍣', img: 'images/j1.jpg', corner: 'sushi',
     name: '모둠 초밥 10P', en: 'Assorted Sushi 10pcs',
     price: 15000, kcal: 560, rating: 4.9, spicy: 0,
     desc: '당일 입고된 연어·광어·새우·계란 등 10가지 네타를 셰프가 직접 쥐어 냅니다. 미소시루 포함.',
@@ -138,7 +148,7 @@ const MENUS = [
     recommend: true,
   },
   {
-    id: 'j2', cat: '일식', emoji: '🍜', img: 'images/j2.jpg',
+    id: 'j2', cat: '일식', emoji: '🍜', img: 'images/j2.jpg', corner: 'noodle',
     name: '돈코츠 라멘', en: 'Tonkotsu Ramen',
     price: 10000, kcal: 830, rating: 4.7, spicy: 1,
     desc: '돼지 사골을 12시간 우려낸 진한 백탕 육수에 차슈, 반숙란, 목이버섯을 올렸습니다.',
@@ -147,7 +157,7 @@ const MENUS = [
     origin: '돼지고기(국내산), 밀(미국산)',
   },
   {
-    id: 'j3', cat: '일식', emoji: '🍱', img: 'images/j3.jpg',
+    id: 'j3', cat: '일식', emoji: '🍱', img: 'images/j3.jpg', corner: 'sushi',
     name: '연어 사케동', en: 'Salmon Sakedon',
     price: 13000, kcal: 610, rating: 4.8, spicy: 0,
     desc: '두툼하게 썬 생연어를 초밥용 밥 위에 가득 올리고 특제 간장과 와사비를 곁들였습니다.',
@@ -156,7 +166,7 @@ const MENUS = [
     origin: '연어(노르웨이산), 쌀(국내산)',
   },
   {
-    id: 'j4', cat: '일식', emoji: '🍤', img: 'images/j4.jpg',
+    id: 'j4', cat: '일식', emoji: '🍤', img: 'images/j4.jpg', corner: 'noodle',
     name: '새우 튀김 우동', en: 'Tempura Udon',
     price: 9500, kcal: 700, rating: 4.5, spicy: 0,
     desc: '가쓰오부시 다시에 쫄깃한 사누키 우동면, 바삭하게 튀긴 대하 튀김 두 마리를 올렸습니다.',
@@ -165,7 +175,7 @@ const MENUS = [
     origin: '새우(베트남산), 밀(호주산)',
   },
   {
-    id: 'j5', cat: '일식', emoji: '🍛', img: 'images/j5.jpg',
+    id: 'j5', cat: '일식', emoji: '🍛', img: 'images/j5.jpg', corner: 'katsu',
     name: '가츠 카레', en: 'Katsu Curry',
     price: 11000, kcal: 950, rating: 4.6, spicy: 2,
     desc: '이틀간 숙성한 일본식 카레에 두툼한 등심 돈카츠를 올린 든든한 한 접시.',
@@ -174,7 +184,7 @@ const MENUS = [
     origin: '돼지고기(국내산)',
   },
   {
-    id: 'j6', cat: '일식', emoji: '🍢', img: 'images/j6.jpg',
+    id: 'j6', cat: '일식', emoji: '🍢', img: 'images/j6.jpg', corner: 'katsu',
     name: '오뎅 나베', en: 'Oden Nabe',
     price: 8500, kcal: 380, rating: 4.3, spicy: 0,
     desc: '무, 곤약, 어묵, 유부주머니를 맑은 다시 국물에 오래 끓여 낸 따뜻한 냄비 요리.',
@@ -222,6 +232,12 @@ const modalBody   = $('#modalBody');
 const won = (n) => n.toLocaleString('ko-KR') + '원';
 const spicyLabel = (lv) => lv > 0 ? '🌶'.repeat(lv) : '순한맛';
 const stars = (r) => '★'.repeat(Math.round(r)) + '☆'.repeat(5 - Math.round(r));
+
+/* 'B1 · 아시안 웍' 형태의 픽업 위치 문자열 */
+function cornerLabel(m) {
+  const c = CORNERS[m.corner];
+  return c ? `${c.floor} · ${c.name}` : '위치 미정';
+}
 
 /* 이미지 로드 실패 시 이모지 폴백이 드러나도록 숨김 처리 */
 function thumbImg(m, cls, eager) {
@@ -277,6 +293,7 @@ function renderHero() {
         <div class="hero-card__cat">${m.cat}</div>
         <h3 class="hero-card__name">${m.name}</h3>
         <div class="hero-card__meta">${won(m.price)} · ${m.kcal}kcal · ★ ${m.rating}</div>
+        <div class="loc"><span class="loc__pin">📍</span>${cornerLabel(m)}</div>
       </div>
     </article>
   `).join('');
@@ -292,6 +309,7 @@ function getVisibleMenus() {
       || m.name.toLowerCase().includes(kw)
       || m.en.toLowerCase().includes(kw)
       || m.desc.toLowerCase().includes(kw)
+      || cornerLabel(m).toLowerCase().includes(kw)
       || m.tags.some((t) => t.toLowerCase().includes(kw));
     return byCat && byKw;
   });
@@ -331,6 +349,7 @@ function renderMenus() {
           </div>
           <div class="card__price">${won(m.price)}</div>
         </div>
+        <div class="loc loc--card"><span class="loc__pin">📍</span>${cornerLabel(m)}</div>
         <p class="card__desc">${m.desc}</p>
         <div class="card__tags">
           ${m.tags.map((t) => `<span class="chip ${t === '인기' || t === '베스트' ? 'chip--hot' : ''}">${t}</span>`).join('')}
@@ -349,6 +368,7 @@ function openDetail(id) {
   const m = MENUS.find((x) => x.id === id);
   if (!m) return;
   const credit = CREDITS.find((c) => c.id === id);
+  const corner = CORNERS[m.corner];
 
   modalBody.innerHTML = `
     <div style="--cat-color:${CATEGORY_COLOR[m.cat]}">
@@ -367,6 +387,20 @@ function openDetail(id) {
           <div class="stat"><div class="stat__v">${m.kcal}</div><div class="stat__k">칼로리 (kcal)</div></div>
           <div class="stat"><div class="stat__v">${spicyLabel(m.spicy)}</div><div class="stat__k">맵기</div></div>
         </div>
+
+        ${corner ? `
+        <div class="detail__row detail__corner">
+          <h4>픽업 장소</h4>
+          <div class="corner-box">
+            <div class="corner-box__head">
+              <span class="corner-box__floor">${corner.floor}</span>
+              <strong>${corner.name}</strong>
+              <span class="corner-box__station">${corner.station}</span>
+            </div>
+            <p class="corner-box__desc">${corner.desc}</p>
+            <p class="corner-box__hours">🕒 ${corner.hours}</p>
+          </div>
+        </div>` : ''}
 
         <div class="detail__row">
           <h4>평점</h4>
@@ -403,6 +437,21 @@ function openDetail(id) {
 function closeDetail() {
   modal.hidden = true;
   document.body.style.overflow = '';
+}
+
+/* ---------- 코너 안내 ---------- */
+function renderCorners() {
+  const el = $('#cornerList');
+  if (!el) return;
+  el.innerHTML = Object.entries(CORNERS).map(([key, c]) => {
+    const count = MENUS.filter((m) => m.corner === key).length;
+    return `<li class="corner-item">
+      <span class="corner-item__floor">${c.floor}</span>
+      <span class="corner-item__name">${c.name}</span>
+      <span class="corner-item__station">${c.station}</span>
+      <span class="corner-item__count">${count}종</span>
+    </li>`;
+  }).join('');
 }
 
 /* ---------- 사진 출처 목록 ---------- */
@@ -470,5 +519,6 @@ initTheme();
 renderToday();
 renderHero();
 renderMenus();
+renderCorners();
 renderCredits();
 setInterval(renderToday, 60_000);
