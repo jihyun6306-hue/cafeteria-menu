@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>오늘의 카페테리아 | Daily Menu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ===== 헤더 ===== -->
+  <header class="header">
+    <div class="header__inner">
+      <div class="brand">
+        <span class="brand__mark">🍽</span>
+        <div>
+          <h1 class="brand__title">오늘의 카페테리아</h1>
+          <p class="brand__sub">Daily Cafeteria Menu</p>
+        </div>
+      </div>
+
+      <div class="header__right">
+        <div class="today">
+          <span class="today__date" id="todayDate">—</span>
+          <span class="today__day" id="todayDay">—</span>
+        </div>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="다크 모드 전환">
+          <span id="themeIcon">🌙</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 운영 상태 바 -->
+    <div class="status-bar">
+      <div class="status-bar__inner">
+        <span class="status" id="openStatus"><span class="dot"></span>영업 상태 확인 중…</span>
+        <span class="status-sep">|</span>
+        <span>조식 07:30–09:00</span>
+        <span class="status-sep">|</span>
+        <span>중식 11:30–14:00</span>
+        <span class="status-sep">|</span>
+        <span>석식 17:30–19:30</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ===== 오늘의 추천 ===== -->
+    <section class="hero">
+      <div class="hero__badge">CHEF'S PICK</div>
+      <h2 class="hero__label">오늘의 추천 메뉴</h2>
+      <div class="hero__grid" id="heroGrid"></div>
+    </section>
+
+    <!-- ===== 필터 ===== -->
+    <section class="toolbar">
+      <div class="tabs" id="tabs" role="tablist">
+        <button class="tab is-active" data-filter="all" role="tab">전체</button>
+        <button class="tab" data-filter="중식" role="tab"><span class="tab__flag">🥢</span>중식</button>
+        <button class="tab" data-filter="양식" role="tab"><span class="tab__flag">🍴</span>양식</button>
+        <button class="tab" data-filter="일식" role="tab"><span class="tab__flag">🍣</span>일식</button>
+      </div>
+
+      <div class="toolbar__right">
+        <div class="search">
+          <span class="search__icon">🔍</span>
+          <input type="search" id="searchInput" placeholder="메뉴 검색 (예: 라멘, 파스타)" aria-label="메뉴 검색">
+        </div>
+        <select id="sortSelect" class="select" aria-label="정렬 기준">
+          <option value="default">기본 순</option>
+          <option value="price-asc">가격 낮은 순</option>
+          <option value="price-desc">가격 높은 순</option>
+          <option value="kcal-asc">칼로리 낮은 순</option>
+          <option value="rating-desc">평점 높은 순</option>
+        </select>
+      </div>
+    </section>
+
+    <p class="result-count" id="resultCount"></p>
+
+    <!-- ===== 메뉴 그리드 ===== -->
+    <section class="menu-grid" id="menuGrid"></section>
+
+    <p class="empty" id="emptyState" hidden>
+      <span class="empty__icon">🥲</span>
+      찾으시는 메뉴가 없어요. 다른 키워드로 검색해 보세요.
+    </p>
+
+    <!-- ===== 안내 ===== -->
+    <section class="info">
+      <div class="info__card">
+        <h3>🕒 운영 안내</h3>
+        <p>평일 조·중·석식 운영 / 주말 및 공휴일 휴무<br>
+           라스트 오더는 마감 20분 전입니다.</p>
+      </div>
+      <div class="info__card">
+        <h3>📍 위치</h3>
+        <p>본관 지하 1층 임직원 식당<br>B동 연결통로 이용 시 도보 2분</p>
+      </div>
+      <div class="info__card">
+        <h3>⚠️ 알레르기 안내</h3>
+        <p>메뉴 카드의 알레르기 표기를 확인해 주세요.<br>
+           문의: 내선 <strong>1234</strong> (영양사실)</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 오늘의 카페테리아 · 메뉴는 수급 상황에 따라 변경될 수 있습니다.</p>
+    <details class="credits">
+      <summary>📷 음식 사진 출처 (Wikimedia Commons)</summary>
+      <ul id="credits"></ul>
+    </details>
+  </footer>
+
+  <!-- ===== 상세 모달 ===== -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal__backdrop" data-close></div>
+    <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal__close" data-close aria-label="닫기">×</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
